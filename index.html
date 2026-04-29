@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Marketing Health Check | MarketingAI</title>
+  <meta name="description" content="Free marketing health check quiz for Australian small businesses. Answer 10 questions and get your marketing score out of 100 with personalised recommendations.">
+  <meta property="og:title" content="Free Marketing Health Check | MarketingAI">
+  <meta property="og:description" content="Free marketing health check quiz. Get your score out of 100 and 3 personalised recommendations in 2 minutes.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Marketing Health Check Quiz",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" },
+    "description": "Free marketing health check quiz for Australian small businesses. 10 questions, personalised score and recommendations.",
+    "provider": { "@type": "Organization", "name": "MarketingAI", "url": "https://marketing-ai-psi-nine.vercel.app/" },
+    "areaServed": { "@type": "Country", "name": "Australia" }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q8MGZ47BC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2Q8MGZ47BC');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076137753154472"
+      crossorigin="anonymous"></script>
+  <!-- Vercel Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.6; }
+    header { background: #1a1a2e; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    header .logo { font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none; }
+    header .logo span { color: #6c63ff; }
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: #fff; padding: 60px 24px 48px; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: -28px auto 32px; }
+    .progress-bar { height: 6px; background: #e0e0e0; border-radius: 3px; margin-bottom: 24px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #6c63ff; border-radius: 3px; transition: width 0.3s; }
+    .progress-text { font-size: 0.82rem; color: #888; margin-bottom: 16px; }
+    .question-label { font-size: 0.85rem; font-weight: 600; color: #6c63ff; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .question-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; color: #1a1a2e; }
+    .option-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .option-btn { padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 8px; background: #fff; font-size: 1rem; cursor: pointer; transition: all 0.2s; text-align: left; color: #1a1a2e; }
+    .option-btn:hover { border-color: #6c63ff; background: #f3f1ff; }
+    .option-btn.selected { border-color: #6c63ff; background: #6c63ff; color: #fff; }
+    .nav-row { display: flex; justify-content: space-between; gap: 12px; }
+    .nav-btn { padding: 12px 24px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+    .nav-btn.primary { background: #6c63ff; color: #fff; }
+    .nav-btn.primary:hover { background: #574fd6; }
+    .nav-btn.secondary { background: #e0e0e0; color: #444; }
+    .nav-btn.secondary:hover { background: #d0d0d0; }
+    .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .result-score { font-size: 4rem; font-weight: 800; text-align: center; line-height: 1; margin-bottom: 8px; }
+    .result-band { text-align: center; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .result-desc { text-align: center; color: #666; margin-bottom: 28px; font-size: 0.95rem; }
+    .reco-card { background: #f8f9fa; border-radius: 10px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #6c63ff; }
+    .reco-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: #1a1a2e; }
+    .reco-card p { font-size: 0.9rem; color: #555; }
+    .cta-section { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); border-radius: 12px; padding: 32px; color: #fff; text-align: center; margin: 28px 0; }
+    .cta-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .cta-section > p { opacity: 0.85; margin-bottom: 20px; font-size: 0.95rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .cta-price { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .cta-price span { font-size: 1rem; font-weight: 400; opacity: 0.7; }
+    .cta-btn { display: inline-block; padding: 14px 32px; background: #6c63ff; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; margin: 4px; transition: background 0.2s, transform 0.1s; }
+    .cta-btn:hover { background: #574fd6; transform: translateY(-1px); }
+    .cta-btn.secondary { background: transparent; border: 2px solid rgba(255,255,255,0.5); }
+    .cta-btn.secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .cta-disclaimer { font-size: 0.78rem; opacity: 0.55; margin-top: 14px; }
+    .optin-section { background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: 28px 0; text-align: center; }
+    .optin-section h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .optin-section > p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+    .optin-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .optin-row input[type="email"] { flex: 1 1 220px; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    .optin-row input[type="email"]:focus { border-color: #6c63ff; }
+    .optin-submit { padding: 12px 20px; background: #6c63ff; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .optin-submit:hover { background: #574fd6; }
+    .optin-message { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; display: none; }
+    .optin-message.show { display: block; }
+    .optin-message.success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+    .optin-message.error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+    .hidden { display: none !important; }
+    .band-crisis { color: #dc2626; }
+    .band-foundations { color: #ea580c; }
+    .band-good { color: #ca8a04; }
+    .band-strong { color: #16a34a; }
+    .band-machine { color: #059669; }
+    .share-row { text-align: center; margin: 20px 0; }
+    .share-btn { display: inline-block; margin: 4px; padding: 10px 18px; background: #f0f0f0; border-radius: 8px; text-decoration: none; color: #444; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; }
+    .share-btn:hover { background: #e0e0e0; }
+    footer { background: #1a1a2e; color: rgba(255,255,255,0.5); text-align: center; padding: 24px; font-size: 0.82rem; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .tools-footer { background: #1a1a2e; color: #fff; padding: 40px 24px; margin-top: 0; border-top: 1px solid #2d3561; }
+    .footer-container { max-width: 720px; margin: 0 auto; }
+    .footer-section h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+    .footer-section p { opacity: 0.8; margin-bottom: 24px; font-size: 0.95rem; }
+    .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .footer-links a { display: block; padding: 12px 16px; background: #16213e; border: 1px solid #2d3561; border-radius: 8px; color: #6c63ff; text-decoration: none; font-weight: 600; font-size: 0.9rem; text-align: center; transition: all 0.2s; }
+    .footer-links a:hover { background: #0f3460; border-color: #6c63ff; color: #fff; }
+    .footer-divider { height: 1px; background: #2d3561; margin: 24px 0; }
+    .footer-bottom { text-align: center; }
+    .footer-credit { opacity: 0.6; font-size: 0.85rem; }
+    @media (max-width: 500px) {
+      .card { padding: 20px; border-radius: 0; }
+      .hero { padding: 40px 16px 36px; }
+      .result-score { font-size: 3rem; }
+      .nav-row { flex-direction: column; }
+      .nav-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="https://marketing-ai-psi-nine.vercel.app/" class="logo">Marketing<span>AI</span></a>
+</header>
+
+<div class="hero">
+  <h1>Free Marketing Health Check</h1>
+  <p>Answer 10 quick questions and get your marketing score out of 100, plus 3 personalised recommendations — in 2 minutes.</p>
+</div>
+
+<div class="container">
+
+  <!-- Landing Screen -->
+  <div class="card" id="landing-screen">
+    <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">Is Your Marketing Actually Working?</h2>
+    <p style="color:#555;margin-bottom:20px;font-size:0.95rem;">Most small businesses are guessing. Take this free 10-question quiz to find out where your marketing stands — and what to fix first.</p>
+    <ul style="margin-left:18px;color:#444;font-size:0.95rem;line-height:1.8;margin-bottom:24px;">
+      <li>Get a score out of 100</li>
+      <li>See which areas need work</li>
+      <li>Get 3 personalised recommendations</li>
+      <li>Takes just 2 minutes</li>
+    </ul>
+    <button class="nav-btn primary" style="width:100%;" onclick="startQuiz()">Start the Quiz</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div class="card hidden" id="quiz-screen">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text"></div>
+    <div class="question-label" id="question-label"></div>
+    <div class="question-text" id="question-text"></div>
+    <div class="option-group" id="option-group"></div>
+    <div class="nav-row">
+      <button class="nav-btn secondary" id="back-btn" onclick="prevQuestion()">Back</button>
+      <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div class="card hidden" id="results-screen">
+    <div class="result-score" id="result-score">--</div>
+    <div class="result-band" id="result-band"></div>
+    <div class="result-desc" id="result-desc"></div>
+
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#1a1a2e;">Your Top 3 Improvements</h3>
+    <div id="recommendations"></div>
+
+    <!-- Share -->
+    <div class="share-row">
+      <span style="font-size:0.85rem;color:#888;">Share your score:</span><br>
+      <a href="#" class="share-btn" id="share-linkedin" target="_blank">Share on LinkedIn</a>
+      <a href="#" class="share-btn" id="share-twitter" target="_blank">Share on X</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>Want us to build these systems for you?</h2>
+      <p>MarketingAI builds your AI-assisted content engine, lead sequence, and email nurture — configured to your business, delivered in a week, yours to own forever. $149 AUD one-time.</p>
+      <div class="cta-price">$149 AUD <span>one-time setup</span></div>
+      <a href="https://buy.stripe.com/cNi8wR0wZd8lePh01cbsc00" class="cta-btn" id="cta-primary" onclick="if(typeof gtag==='function') gtag('event','health_check_cta_click',{cta:'stripe'})">Get Started — $149</a>
+      <a href="https://calendly.com/getmarketingai/30min" class="cta-btn secondary" id="cta-secondary" onclick="if(typeof gtag==='function') gtag('event','health_check_cta_click',{cta:'calendly'})">Book a Free Call</a>
+      <div class="cta-disclaimer">Outcomes vary by business and execution. MarketingAI configures and delivers systems — results are not guaranteed.</div>
+    </div>
+
+    <!-- Email Capture -->
+    <div class="optin-section" id="optin-section">
+      <h2>Get Your Free Marketing Checklist</h2>
+      <p>Download The 5-Point Marketing System Checklist — see exactly what a working marketing system looks like.</p>
+      <div id="optin-message" class="optin-message"></div>
+      <form class="optin-row" id="optin-form" onsubmit="submitOptIn(event)">
+        <input type="email" id="optin-email" placeholder="your@email.com" required>
+        <button type="submit" class="optin-submit" id="optin-submit">Send Me the Checklist</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- Inter-Tool Navigation Footer -->
+<footer class="tools-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>More Free Marketing Tools</h3>
+      <p>Optimize every aspect of your marketing strategy with our free calculators and tools.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://email-open-rate.vercel.app/">Email Open Rate Calculator</a>
+      <a href="https://roas-calc.vercel.app/">ROAS Calculator</a>
+      <a href="https://character-counter-phi-nine.vercel.app/">Character Counter</a>
+      <a href="https://roi-calculator-swart-one.vercel.app/">ROI Calculator</a>
+      <a href="https://marketingai-checklist.vercel.app/">Marketing Checklist</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p class="footer-credit">Part of the <strong>MarketingAI</strong> toolkit — Free marketing tools for small businesses</p>
+    </div>
+  </div>
+</footer>
+
+<footer>
+  <p>2026 MarketingAI — Results are indicative. Marketing outcomes are not guaranteed.</p>
+</footer>
+
+<script>
+var questions = [
+  { id: 'content', text: 'How consistent is your content marketing?', options: [
+    { label: 'Never post anything', score: 0 },
+    { label: 'Occasionally when I remember', score: 3 },
+    { label: 'Weekly with some gaps', score: 7 },
+    { label: 'Daily with a clear plan', score: 10 }
+  ]},
+  { id: 'email', text: 'What does your email list look like?', options: [
+    { label: 'No email list', score: 0 },
+    { label: 'Have one but never email', score: 3 },
+    { label: 'Email occasionally', score: 7 },
+    { label: 'Regular nurture sequences', score: 10 }
+  ]},
+  { id: 'linkedin', text: 'How active are you on LinkedIn?', options: [
+    { label: 'No profile or never active', score: 0 },
+    { label: 'Rarely post or engage', score: 3 },
+    { label: 'Occasionally post and comment', score: 7 },
+    { label: 'Active weekly with a strategy', score: 10 }
+  ]},
+  { id: 'pipeline', text: 'How does your lead pipeline look?', options: [
+    { label: 'Only referrals, nothing systematic', score: 3 },
+    { label: 'Mix of referrals and some outreach', score: 5 },
+    { label: 'Active channels bringing leads', score: 8 },
+    { label: 'Multiple tracked channels with systems', score: 10 }
+  ]},
+  { id: 'offer', text: 'How clear is your offer to potential clients?', options: [
+    { label: 'No website or unclear messaging', score: 0 },
+    { label: 'Website exists but offer is unclear', score: 3 },
+    { label: 'Decent offer, could be sharper', score: 7 },
+    { label: 'Crystal clear offer with CTA', score: 10 }
+  ]},
+  { id: 'followup', text: 'What happens when someone enquires?', options: [
+    { label: 'Remember to follow up later', score: 2 },
+    { label: 'Follow up within a day', score: 5 },
+    { label: 'Auto-acknowledgment + follow-up', score: 8 },
+    { label: 'Full nurture sequence in place', score: 10 }
+  ]},
+  { id: 'repurpose', text: 'How do you repurpose content?', options: [
+    { label: 'Never repurpose content', score: 0 },
+    { label: 'Occasionally reuse posts', score: 3 },
+    { label: 'Use 2-3 channels consistently', score: 7 },
+    { label: 'Systematic repurposing across platforms', score: 10 }
+  ]},
+  { id: 'time', text: 'How much time do you spend on marketing per week?', options: [
+    { label: 'Almost none', score: 2 },
+    { label: '1-2 hours', score: 5 },
+    { label: '3-5 hours with some plan', score: 7 },
+    { label: '5+ hours with a clear system', score: 10 }
+  ]},
+  { id: 'analytics', text: 'How do you track marketing performance?', options: [
+    { label: 'No tracking at all', score: 0 },
+    { label: 'Gut feel and guesswork', score: 3 },
+    { label: 'Basic analytics on key channels', score: 7 },
+    { label: 'Clear attribution across channels', score: 10 }
+  ]},
+  { id: 'systems', text: 'Would your marketing run if you took 2 weeks off?', options: [
+    { label: 'Everything would stop', score: 0 },
+    { label: 'Some things would keep going', score: 3 },
+    { label: 'Most systems would run without me', score: 7 },
+    { label: 'Fully systematized and runs automatically', score: 10 }
+  ]}
+];
+
+var labels = {
+  content: 'Content Consistency',
+  email: 'Email List',
+  linkedin: 'LinkedIn Presence',
+  pipeline: 'Lead Pipeline',
+  offer: 'Offer Clarity',
+  followup: 'Follow-up Process',
+  repurpose: 'Content Repurposing',
+  time: 'Marketing Time',
+  analytics: 'Analytics & Tracking',
+  systems: 'Marketing Systems'
+};
+
+var recoMap = {
+  content: 'Set up an AI-assisted content engine with 30 days of drafted LinkedIn posts tailored to your voice and audience.',
+  email: 'Build a 3-email nurture sequence that keeps warm leads warm — formatted and ready to load into your email tool.',
+  linkedin: 'Establish a consistent LinkedIn presence with a 30-day content calendar and engagement strategy.',
+  pipeline: 'Create systematic lead generation channels with tracked attribution so you know what is working.',
+  offer: 'Clarify your offer messaging and add clear CTAs across your website and social profiles.',
+  followup: 'Implement automated lead follow-up sequences so no enquiry falls through the cracks.',
+  repurpose: 'Build a content repurposing system to maximise reach across LinkedIn, email, and other channels.',
+  time: 'Set up marketing systems that run in 3-5 hours per week with a clear plan and templates.',
+  analytics: 'Install basic analytics and attribution tracking so you can see which marketing channels deliver results.',
+  systems: 'Build a complete marketing system that runs without you — content, outbound, and nurture on autopilot.'
+};
+
+var currentQ = 0;
+var answers = new Array(10).fill(null);
+
+function startQuiz() {
+  document.getElementById('landing-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  if (typeof gtag === 'function') gtag('event', 'health_check_start');
+  showQuestion();
+}
+
+function showQuestion() {
+  var q = questions[currentQ];
+  document.getElementById('question-label').textContent = 'Question ' + (currentQ + 1) + ' of 10';
+  document.getElementById('question-text').textContent = q.text;
+  document.getElementById('progress-text').textContent = 'Question ' + (currentQ + 1) + ' of 10';
+  document.getElementById('progress-fill').style.width = ((currentQ) / 10 * 100) + '%';
+  document.getElementById('back-btn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+  var group = document.getElementById('option-group');
+  group.innerHTML = '';
+  q.options.forEach(function(opt, i) {
+    var btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.textContent = opt.label;
+    btn.onclick = function() { selectOption(i); };
+    group.appendChild(btn);
+  });
+
+  document.getElementById('next-btn').disabled = answers[currentQ] === null;
+  if (currentQ === 9) document.getElementById('next-btn').textContent = 'See Results';
+  else document.getElementById('next-btn').textContent = 'Next';
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  var btns = document.querySelectorAll('.option-btn');
+  btns.forEach(function(b, i) { b.classList.toggle('selected', i === idx); });
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < 9) { currentQ++; showQuestion(); }
+  else { showResults(); }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; showQuestion(); }
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('results-screen').classList.remove('hidden');
+  if (typeof gtag === 'function') gtag('event', 'health_check_complete', { score: getScore() });
+
+  var score = getScore();
+  var scoreEl = document.getElementById('result-score');
+  var bandEl = document.getElementById('result-band');
+  var descEl = document.getElementById('result-desc');
+
+  scoreEl.textContent = score;
+  scoreEl.className = 'result-score';
+
+  var band, bandClass, desc;
+  if (score <= 30) { band = 'Crisis Mode'; bandClass = 'band-crisis'; desc = 'Your marketing needs urgent attention. Most channels are missing or inactive.'; }
+  else if (score <= 50) { band = 'Foundations Missing'; bandClass = 'band-foundations'; desc = 'You have some activity but core systems are missing.'; }
+  else if (score <= 70) { band = 'Good Start'; bandClass = 'band-good'; desc = 'Solid foundation in place — a few key gaps to fill.'; }
+  else if (score <= 90) { band = 'Strong Foundation'; bandClass = 'band-strong'; desc = 'Strong marketing systems running. Minor optimisations will help.'; }
+  else { band = 'Marketing Machine'; bandClass = 'band-machine'; desc = 'Excellent! Your marketing systems are running smoothly.'; }
+
+  bandEl.textContent = band;
+  bandEl.className = 'result-band ' + bandClass;
+  descEl.textContent = desc;
+
+  var scored = questions.map(function(q, i) { return { id: q.id, score: q.options[answers[i]].score }; });
+  scored.sort(function(a, b) { return a.score - b.score; });
+  var top3 = scored.slice(0, 3);
+
+  var recoDiv = document.getElementById('recommendations');
+  recoDiv.innerHTML = '';
+  top3.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'reco-card';
+    card.innerHTML = '<h3>' + labels[item.id] + ' (' + item.score + '/10)</h3><p>' + recoMap[item.id] + '</p>';
+    recoDiv.appendChild(card);
+  });
+
+  var shareText = 'I just got a ' + score + '/100 on my Marketing Health Check! Check yours:';
+  document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href) + '&summary=' + encodeURIComponent(shareText);
+  document.getElementById('share-twitter').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText + ' ' + window.location.href);
+}
+
+function getScore() {
+  var total = 0;
+  answers.forEach(function(a, i) { if (a !== null) total += questions[i].options[a].score; });
+  return total;
+}
+
+var MAILERLITE_ENDPOINT = 'https://assets.mailerlite.com/jsonp/2282416/forms/185339817098216933/subscribe';
+
+function submitOptIn(e) {
+  e.preventDefault();
+  var email = document.getElementById('optin-email').value;
+  var msgEl = document.getElementById('optin-message');
+  if (!email || !email.includes('@')) {
+    msgEl.className = 'optin-message error show';
+    msgEl.textContent = 'Please enter a valid email address.';
+    return;
+  }
+
+  var submitBtn = document.getElementById('optin-submit');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  var cb = 'mlcb_' + Date.now();
+  window[cb] = function(resp) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Me the Checklist';
+    msgEl.className = 'optin-message success show';
+    msgEl.innerHTML = '<strong>Success!</strong> Check your email for the free checklist.';
+    document.getElementById('optin-form').style.display = 'none';
+    if (typeof gtag === 'function') gtag('event', 'health_check_cta_click', { cta: 'checklist_optin' });
+    delete window[cb];
+    var s = document.getElementById('ml_script_' + cb);
+    if (s) s.remove();
+  };
+
+  var script = document.createElement('script');
+  script.id = 'ml_script_' + cb;
+  script.src = MAILERLITE_ENDPOINT + '?callback=' + cb + '&email=' + encodeURIComponent(email) + '&ml-submit=1';
+  script.onerror = function() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Me the Checklist';
+    msgEl.className = 'optin-message error show';
+    msgEl.innerHTML = '<strong>Oops!</strong> Something went wrong. Please try again or email us at getmarketingai@gmail.com.';
+    delete window[cb];
+    script.remove();
+  };
+  document.head.appendChild(script);
+
+  setTimeout(function() {
+    if (window[cb]) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Me the Checklist';
+      msgEl.className = 'optin-message error show';
+      msgEl.innerHTML = '<strong>Still working on it...</strong> If this takes too long, email us at getmarketingai@gmail.com.';
+      delete window[cb];
+      var s2 = document.getElementById('ml_script_' + cb);
+      if (s2) s2.remove();
+    }
+  }, 8000);
+}
+</script>
+
+</body>
+</html>
