@@ -99,9 +99,16 @@
     .band-good { color: #ca8a04; }
     .band-strong { color: #16a34a; }
     .band-machine { color: #059669; }
-    .share-row { text-align: center; margin: 20px 0; }
-    .share-btn { display: inline-block; margin: 4px; padding: 10px 18px; background: #f0f0f0; border-radius: 8px; text-decoration: none; color: #444; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; }
-    .share-btn:hover { background: #e0e0e0; }
+    .badge-section { margin: 24px 0 20px; text-align: center; }
+    #score-badge { max-width: 100%; border-radius: 12px; display: block; margin: 0 auto 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); cursor: pointer; }
+    .badge-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .badge-btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; }
+    .badge-btn.download-btn { background: #1a1a2e; color: #fff; border: 2px solid #6c63ff; }
+    .badge-btn.download-btn:hover { background: #6c63ff; }
+    .badge-btn.linkedin-btn { background: #0a66c2; color: #fff; }
+    .badge-btn.linkedin-btn:hover { background: #084e97; }
+    .badge-btn.twitter-btn { background: #000; color: #fff; }
+    .badge-btn.twitter-btn:hover { background: #333; }
     footer { background: #1a1a2e; color: rgba(255,255,255,0.5); text-align: center; padding: 24px; font-size: 0.82rem; margin-top: 40px; }
     footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
     footer a:hover { color: #fff; }
@@ -172,11 +179,15 @@
     <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#1a1a2e;">Your Top 3 Improvements</h3>
     <div id="recommendations"></div>
 
-    <!-- Share -->
-    <div class="share-row">
-      <span style="font-size:0.85rem;color:#888;">Share your score:</span><br>
-      <a href="#" class="share-btn" id="share-linkedin" target="_blank">Share on LinkedIn</a>
-      <a href="#" class="share-btn" id="share-twitter" target="_blank">Share on X</a>
+    <!-- Share Badge -->
+    <div class="badge-section">
+      <p style="font-size:0.85rem;color:#888;margin-bottom:12px;">Your score badge — screenshot &amp; share!</p>
+      <canvas id="score-badge" width="600" height="315" title="Click to download your score badge" onclick="downloadBadge()"></canvas>
+      <div class="badge-actions">
+        <button class="badge-btn download-btn" onclick="downloadBadge()">&#8595; Download Badge</button>
+        <a href="#" class="badge-btn linkedin-btn" id="share-linkedin" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a href="#" class="badge-btn twitter-btn" id="share-twitter" target="_blank" rel="noopener">Share on X</a>
+      </div>
     </div>
 
     <!-- CTA -->
@@ -405,9 +416,126 @@ function showResults() {
     recoDiv.appendChild(card);
   });
 
-  var shareText = 'I just got a ' + score + '/100 on my Marketing Health Check! Check yours:';
-  document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href) + '&summary=' + encodeURIComponent(shareText);
-  document.getElementById('share-twitter').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText + ' ' + window.location.href);
+  drawBadge(score, band);
+
+  var quizUrl = 'https://marketingai-health-check.vercel.app/?ref=share';
+  var shareText = 'I scored ' + score + '/100 on the MarketingAI Marketing Health Check (' + band + '). How does your business stack up?';
+  document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(quizUrl) + '&summary=' + encodeURIComponent(shareText);
+  document.getElementById('share-twitter').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText + ' ' + quizUrl);
+  if (typeof gtag === 'function') gtag('event', 'health_check_badge_shown', { score: score, band: band });
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawBadge(score, band) {
+  var canvas = document.getElementById('score-badge');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var w = 600, h = 315;
+
+  // Background gradient
+  var grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#1a1a2e');
+  grad.addColorStop(0.6, '#16213e');
+  grad.addColorStop(1, '#0f3460');
+  drawRoundRect(ctx, 0, 0, w, h, 16);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Band color map
+  var bandColors = { 'Crisis Mode': '#dc2626', 'Foundations Missing': '#ea580c', 'Good Start': '#ca8a04', 'Strong Foundation': '#16a34a', 'Marketing Machine': '#059669' };
+  var bandColor = bandColors[band] || '#6c63ff';
+
+  // Score circle
+  var cx = 150, cy = 157, r = 85;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(108, 99, 255, 0.12)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = '#6c63ff';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Score number
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 56px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(score, cx, cy - 12);
+
+  // "/ 100" label
+  ctx.font = '15px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.fillText('out of 100', cx, cy + 38);
+
+  // Band text (right side)
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold 30px Arial, sans-serif';
+  ctx.fillStyle = bandColor;
+  ctx.fillText(band, 270, 115);
+
+  // Horizontal rule
+  ctx.beginPath();
+  ctx.moveTo(270, 128);
+  ctx.lineTo(570, 128);
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // "Marketing Health Check" label
+  ctx.font = '16px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.fillText('Marketing Health Check', 270, 158);
+
+  // Score detail
+  ctx.font = '14px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.fillText('marketingai-health-check.vercel.app', 270, 186);
+
+  // Bottom divider
+  ctx.beginPath();
+  ctx.moveTo(270, 230);
+  ctx.lineTo(570, 230);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.stroke();
+
+  // MarketingAI branding
+  ctx.font = 'bold 20px Arial, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('Marketing', 270, 268);
+  var mW = ctx.measureText('Marketing').width;
+  ctx.fillStyle = '#6c63ff';
+  ctx.fillText('AI', 270 + mW, 268);
+
+  // Tagline
+  ctx.font = '13px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.38)';
+  ctx.fillText('Free tools for small business marketing', 270, 292);
+}
+
+function downloadBadge() {
+  var canvas = document.getElementById('score-badge');
+  if (!canvas) return;
+  var link = document.createElement('a');
+  link.download = 'my-marketing-score.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  if (typeof gtag === 'function') gtag('event', 'health_check_badge_download');
 }
 
 function getScore() {
